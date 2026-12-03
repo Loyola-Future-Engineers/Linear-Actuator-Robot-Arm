@@ -1,0 +1,11 @@
+cadquery>=2.4
+numpy
+scipy
+matplotlib
+trimesh
+manifold3d
+shapely
+scikit-fem
+plotly
+imageio
+pytest
