@@ -1,0 +1,41 @@
+{
+ "model": "2-D plane stress, linear elastic, CST elements (scikit-fem); one plate, thickness 5.0 mm",
+ "nodes": 8028,
+ "elements": 14878,
+ "E_MPa": 2000.0,
+ "nu": 0.38,
+ "pose_deg": [
+  10.0,
+  -30.0
+ ],
+ "actuator_force_N": 98.9,
+ "force_per_plate_N": 49.5,
+ "cases": {
+  "shoulder push, elbow push": {
+   "max_von_mises_MPa": 3.94,
+   "incl_supports_MPa": 6.21,
+   "max_disp_mm": 0.0633
+  },
+  "shoulder push, elbow pull": {
+   "max_von_mises_MPa": 4.21,
+   "incl_supports_MPa": 7.28,
+   "max_disp_mm": 0.0967
+  },
+  "shoulder pull, elbow push": {
+   "max_von_mises_MPa": 4.51,
+   "incl_supports_MPa": 6.21,
+   "max_disp_mm": 0.0634
+  },
+  "shoulder pull, elbow pull": {
+   "max_von_mises_MPa": 4.24,
+   "incl_supports_MPa": 7.28,
+   "max_disp_mm": 0.0965
+  }
+ },
+ "worst_case": "shoulder pull, elbow push",
+ "max_von_mises_MPa": 4.51,
+ "max_displacement_mm": 0.0634,
+ "allowable_MPa": 20.0,
+ "safety_factor": 4.4,
+ "note": "stresses in elements touching the idealised supports / load nodes excluded (singular); bearing stress at the 6 mm pin bores checked by hand in the report"
+}
