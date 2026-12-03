@@ -1,0 +1,4 @@
+variant,stroke_mm,retracted_mm,extended_mm,housing_mm,speed_mm_s,force_N,torque_needed_Nm_at_100N,mech_advantage_N_per_Nm,efficiency,self_locking,buckling_screw_N,buckling_tube_N,current_A_moving,current_A_holding,safe_load_N,resolution_um,tube_mm,screw_mm
+LA-50,50.0,159.0,209.0,84.0,6.7,98.9,0.1063,941.0,0.299,True,4419,48525,0.55,0.38,98.9,5.0,86.0,88.0
+LA-80,80.0,189.0,269.0,114.0,6.7,98.9,0.1063,941.0,0.299,True,2486,26671,0.55,0.38,98.9,5.0,116.0,118.0
+LA-120,120.0,229.0,349.0,154.0,6.7,98.9,0.1063,941.0,0.299,True,1398,14747,0.55,0.38,98.9,5.0,156.0,158.0

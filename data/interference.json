@@ -1,0 +1,266 @@
+{
+ "tolerance_mm3": 1.0,
+ "cases": {
+  "actuator LA-50 ext 0.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-50 ext 0.5": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-50 ext 1.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-80 ext 0.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-80 ext 0.5": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-80 ext 1.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-120 ext 0.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-120 ext 0.5": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "actuator LA-120 ext 1.0": {
+   "parts": 13,
+   "pairs_checked": 8,
+   "interferences": []
+  },
+  "arm t1 10 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 53,
+   "interferences": []
+  },
+  "arm t1 25 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 64,
+   "interferences": []
+  },
+  "arm t1 25 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 66,
+   "interferences": []
+  },
+  "arm t1 25 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 69,
+   "interferences": []
+  },
+  "arm t1 40 t2 -90 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 67,
+   "interferences": []
+  },
+  "arm t1 40 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 67,
+   "interferences": []
+  },
+  "arm t1 40 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 75,
+   "interferences": []
+  },
+  "arm t1 40 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 81,
+   "interferences": []
+  },
+  "arm t1 55 t2 -115 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 65,
+   "interferences": []
+  },
+  "arm t1 55 t2 -90 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 64,
+   "interferences": []
+  },
+  "arm t1 55 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 67,
+   "interferences": []
+  },
+  "arm t1 55 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 74,
+   "interferences": []
+  },
+  "arm t1 55 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 77,
+   "interferences": []
+  },
+  "arm t1 70 t2 -140 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 63,
+   "interferences": []
+  },
+  "arm t1 70 t2 -115 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 61,
+   "interferences": []
+  },
+  "arm t1 70 t2 -90 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 59,
+   "interferences": []
+  },
+  "arm t1 70 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 62,
+   "interferences": []
+  },
+  "arm t1 70 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 65,
+   "interferences": []
+  },
+  "arm t1 70 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 69,
+   "interferences": []
+  },
+  "arm t1 85 t2 -140 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 49,
+   "interferences": []
+  },
+  "arm t1 85 t2 -115 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 46,
+   "interferences": []
+  },
+  "arm t1 85 t2 -90 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 46,
+   "interferences": []
+  },
+  "arm t1 85 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 47,
+   "interferences": []
+  },
+  "arm t1 85 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 50,
+   "interferences": []
+  },
+  "arm t1 85 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 50,
+   "interferences": []
+  },
+  "arm t1 95 t2 -140 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 41,
+   "interferences": []
+  },
+  "arm t1 95 t2 -115 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 42,
+   "interferences": []
+  },
+  "arm t1 95 t2 -90 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 42,
+   "interferences": []
+  },
+  "arm t1 95 t2 -65 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 44,
+   "interferences": []
+  },
+  "arm t1 95 t2 -40 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 42,
+   "interferences": []
+  },
+  "arm t1 95 t2 -30 yaw 0": {
+   "parts": 53,
+   "pairs_checked": 41,
+   "interferences": []
+  },
+  "arm t1 10 t2 -30 yaw -160": {
+   "parts": 53,
+   "pairs_checked": 136,
+   "interferences": []
+  },
+  "arm t1 10 t2 -30 yaw 90": {
+   "parts": 53,
+   "pairs_checked": 53,
+   "interferences": []
+  },
+  "arm t1 10 t2 -30 yaw 160": {
+   "parts": 53,
+   "pairs_checked": 133,
+   "interferences": []
+  },
+  "arm t1 55 t2 -130 yaw -160": {
+   "parts": 53,
+   "pairs_checked": 143,
+   "interferences": []
+  },
+  "arm t1 55 t2 -130 yaw 90": {
+   "parts": 53,
+   "pairs_checked": 68,
+   "interferences": []
+  },
+  "arm t1 55 t2 -130 yaw 160": {
+   "parts": 53,
+   "pairs_checked": 146,
+   "interferences": []
+  },
+  "arm t1 95 t2 -140 yaw -160": {
+   "parts": 53,
+   "pairs_checked": 137,
+   "interferences": []
+  },
+  "arm t1 95 t2 -140 yaw 90": {
+   "parts": 53,
+   "pairs_checked": 41,
+   "interferences": []
+  },
+  "arm t1 95 t2 -140 yaw 160": {
+   "parts": 53,
+   "pairs_checked": 137,
+   "interferences": []
+  },
+  "arm t1 40 t2 -90 yaw -160": {
+   "parts": 53,
+   "pairs_checked": 147,
+   "interferences": []
+  },
+  "arm t1 40 t2 -90 yaw 90": {
+   "parts": 53,
+   "pairs_checked": 67,
+   "interferences": []
+  },
+  "arm t1 40 t2 -90 yaw 160": {
+   "parts": 53,
+   "pairs_checked": 145,
+   "interferences": []
+  }
+ },
+ "total_interferences": 0
+}

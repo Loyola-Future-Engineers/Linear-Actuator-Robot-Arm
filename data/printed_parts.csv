@@ -1,0 +1,23 @@
+group,file,profile,qty,bbox_mm,watertight,fits_250,grams,material,layer_mm,walls,infill_pct,orientation,supports
+actuator,act_rear_clevis,act_small,1,42.0 x 42.0 x 16.0,True,True,7.8,PETG,0.2,4,60,flat,none
+actuator,act_motor_plate,act_small,1,44.0 x 44.0 x 6.0,True,True,8.4,PETG,0.2,4,60,flat,none
+actuator,act_nut_carrier,carrier,1,27.3 x 25.3 x 24.0,True,True,9.5,PETG,0.16,3,100,nut flange down,none
+actuator,act_front_cap,act_small,1,44.0 x 44.0 x 10.0,True,True,14.5,PETG,0.2,4,60,flat,none
+actuator,act_rod_end,act_small,1,24.0 x 18.0 x 18.0,True,True,3.0,PETG,0.2,4,60,flat,none
+LA-80,act_housing_LA-80,housing,1,114.0 x 44.0 x 44.0,True,True,44.4,PETG,0.2,4,40,on its side (slot up),none
+LA-50,act_housing_LA-50,housing,1,84.0 x 44.0 x 44.0,True,True,34.0,PETG,0.2,4,40,on its side (slot up),none
+LA-120,act_housing_LA-120,housing,1,154.0 x 44.0 x 44.0,True,True,58.4,PETG,0.2,4,40,on its side (slot up),none
+arm,base_plate,base,1,240.0 x 240.0 x 12.0,True,True,166.1,PLA,0.24,4,25,flat,none
+arm,base_tray,enclosure,1,240.0 x 240.0 x 45.0,True,True,131.9,PLA,0.2,3,20,open side up,none
+arm,turntable_disk,disk,1,170.0 x 169.5 x 12.2,True,True,94.4,PETG,0.2,4,40,flat,none
+arm,tower_plate_left,plate,1,110.0 x 85.0 x 13.0,True,True,26.5,PETG,0.2,4,40,flat,none
+arm,tower_plate_right,plate,1,110.0 x 85.0 x 13.0,True,True,26.5,PETG,0.2,4,40,flat,none
+arm,upper_arm_plate_left,plate,1,247.9 x 82.4 x 5.0,True,True,35.3,PETG,0.2,4,40,flat,none
+arm,upper_arm_plate_right,plate,1,247.9 x 82.4 x 5.0,True,True,35.3,PETG,0.2,4,40,flat,none
+arm,forearm_plate_left,plate,1,227.2 x 27.7 x 4.0,True,True,12.6,PETG,0.2,4,40,flat,none
+arm,forearm_plate_right,plate,1,227.2 x 27.7 x 4.0,True,True,12.6,PETG,0.2,4,40,flat,none
+arm,wrist_bracket,plate,1,61.0 x 36.0 x 4.0,True,True,4.8,PETG,0.2,4,40,flat,none
+arm,gripper_palm,gripper,1,40.0 x 40.0 x 6.0,True,True,6.3,PETG,0.2,4,50,flat,none
+arm,gripper_finger_left,gripper,1,60.0 x 19.9 x 5.0,True,True,1.9,PETG,0.2,4,50,flat,none
+arm,gripper_finger_right,gripper,1,60.0 x 19.9 x 5.0,True,True,1.9,PETG,0.2,4,50,flat,none
+arm,joystick_box,enclosure,1,120.0 x 70.0 x 34.0,True,True,17.1,PLA,0.2,3,20,open side up,none
