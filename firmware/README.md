@@ -34,5 +34,5 @@ arduino-cli upload  --fqbn arduino:avr:uno -p /dev/ttyACM0 firmware/arm_controll
 * the constants, including the `T2LIM` table, equal the Python values.
 
 ## Coordinated motion
-* Moves are joint-interpolated, with per-axis speeds scaled so all three axes arrive together.
+* Moves are joint-interpolated. Per-axis speeds (`syncSpeeds`) and accelerations (`syncAccels`, v0.2) are scaled so every axis has the same ramp time. All three axes therefore start, cruise and stop together, and the motion follows a straight line in joint space.
 * Every move is first sampled at 8 intermediate poses. If the straight joint path would cut the coupled limit, the move is split: the elbow unfolds first, then the shoulder moves.

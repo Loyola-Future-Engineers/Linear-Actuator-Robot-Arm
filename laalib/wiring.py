@@ -37,7 +37,7 @@ def arm_diagram(path, power):
                                                          "MS1 jumper only = half step", "Vref: 0.8 A/phase (act.), 1.0 A (base)"], "#eaf2f8")
     _box(ax, 18.7, 9.0, 5.0, 3.6, "Steppers", ["LA-80 shoulder: NEMA17-34 + T8x2", "LA-80 elbow:    NEMA17-34 + T8x2", "Base: NEMA17-40, 20 T -> 267 T",
                                              "(belt glued round the rim)"], "#eaf2f8")
-    _box(ax, 0.3, 5.6, 3.4, 2.8, "Buck 12 -> 5 V 3 A", ["servo supply only", "(not via the Uno 5 V)"], "#f4f6f7")
+    _box(ax, 0.3, 5.6, 3.4, 2.8, "Buck 12 -> 5 V 5 A", ["servo supply only", "(not via the Uno 5 V)"], "#f4f6f7")
     _box(ax, 4.3, 3.2, 7.8, 5.4, "Arduino Uno (under the shield)", ["D2/D5  X step/dir   D3/D6 Y   D4/D7 Z   D8 EN",
                                                                     "D9   shoulder limits (2 x NC in series)", "D10  elbow limits (2 x NC in series)",
                                                                     "D11  base home cam switch", "D12  wrist-roll servo signal", "D13  gripper servo signal",
@@ -45,7 +45,7 @@ def arm_diagram(path, power):
                                                                     "A5  E-stop sense loop (HIGH = tripped)", "USB  serial 115200 (commands)"], "#f5eef8")
     _box(ax, 12.8, 3.6, 5.2, 3.8, "Joystick box (cable 1.5 m)", ["2 x analog thumb joysticks", "  J1 X/Y -> A0 / A3", "  J2 X/Y -> A1 / A2",
                                                                "button -> A4", "5 V, GND from the shield"], "#e9f7ef")
-    _box(ax, 18.7, 3.6, 5.0, 3.8, "Servos", ["MG90S wrist roll (D12)", "MG90S gripper (D13)", "5 V from the buck", "common GND with the Uno"], "#e9f7ef")
+    _box(ax, 18.7, 3.6, 5.0, 3.8, "Servos", ["MG90S wrist roll (D12)", "MG996R gripper (D13)", "5 V from the 5 A buck", "common GND with the Uno"], "#e9f7ef")
     _box(ax, 18.7, 0.4, 5.0, 2.6, "Limit switches (NC)", ["each actuator: retract + extend", "wired in series to its pin;", "base: cam switch"], "#fef9e7")
     _wire(ax, [(3.7, 11.3), (4.3, 11.3)], RED, 3, "+12 V")
     _wire(ax, [(7.5, 11.3), (8.1, 11.3)], RED, 3)

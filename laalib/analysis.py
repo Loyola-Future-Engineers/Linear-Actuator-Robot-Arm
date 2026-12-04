@@ -23,9 +23,9 @@ class Masses:
     upper: float = 0.17         # 2 upper-arm plates + stub pins + bearings
     fore: float = 0.11          # 2 forearm plates + wrist bracket + elbow stubs
     wrist_servo: float = 0.014
-    gripper: float = 0.055      # palm, fingers, gripper servo
+    gripper: float = 0.085      # palm, fingers, MG996R gripper servo (55 g)
     actuator: float = 0.36      # NEMA17-34 with screw (0.24) + housing / plate / cap / carrier / tube / clevises
-    base: float = 1.45          # base plate + tray + electronics + base motor + lazy susan + turntable + towers + PSU lead
+    base: float = 1.95          # base plate + tray + electronics + base motor + lazy susan + turntable + towers + 0.5 kg steel ballast
     upper_cg: float = 0.45      # along L1
     fore_cg: float = 0.40       # along L2
 
@@ -179,14 +179,16 @@ def power_budget():
     a = Actuator(80.0)
     I_move, I_hold = a.current(), a.current(True)
     logic = 0.10                                  # Uno + CNC shield logic (5 V via the Uno regulator from 12 V, ASSUMED)
-    serv_idle, serv_move, serv_stall = 0.02, 0.25, 0.70   # per MG90S at 5 V; converted to 12 V via the buck (85 %)
-    k5 = 5 / 12 / 0.85
+    # servo currents at 5 V (typical data): MG90S wrist idle / moving / stall 0.02 / 0.25 / 0.7 A, MG996R gripper
+    # 0.01 / 0.5 / 2.5 A; holding an object the MG996R draws ~0.8 A (partial stall at the grip angle)
+    idle5, move5, grip5, stall5 = 0.03, 0.75, 0.02 + 0.8, 0.7 + 2.5
+    k5 = 5 / 12 / 0.85                            # 5 A buck, 85 % efficient
     states = {
-        "idle (actuators disabled, self-locking)": logic + I_hold * 1 + 2 * serv_idle * k5,          # base motor holds
-        "holding a pose (all motors energised)": logic + 3 * I_hold + 2 * serv_idle * k5,
-        "moving one joint": logic + I_move + 2 * I_hold + 2 * serv_idle * k5,
-        "coordinated move (3 steppers + servos)": logic + 3 * I_move + 2 * serv_move * k5,
-        "worst case (3 steppers + both servos stalled)": logic + 3 * I_move + 2 * serv_stall * k5,
+        "idle (actuators disabled, self-locking)": logic + I_hold * 1 + idle5 * k5,          # base motor holds
+        "holding a pose (all motors energised)": logic + 3 * I_hold + idle5 * k5,
+        "holding a pose with an object gripped": logic + 3 * I_hold + grip5 * k5,
+        "coordinated move (3 steppers + servos)": logic + 3 * I_move + move5 * k5,
+        "worst case (3 steppers + both servos stalled)": logic + 3 * I_move + stall5 * k5,
     }
     return {k: round(v, 2) for k, v in states.items()}
 
@@ -200,16 +202,19 @@ def base_drive():
                 max_accel_deg_s2=round(math.degrees(T_motor * ratio * 0.85 / 2 / inertia), 0))
 
 
+GRIP_SERVO = dict(name="MG996R", T_usable=0.40, r_pad=0.046)   # N m usable at 5 V (ASSUMED ~45 % of ~0.9 N m stall), pad radius (m)
+
+
 def gripper_grip():
-    """Holding capacity of the geared two-finger gripper (MG90S, 0.18 N m usable at 5 V - ASSUMED 80 % of the rated
-    0.22 N m), friction grip with TPU pads (mu 0.5 ASSUMED), two contacts, contact 40 mm from the finger pivot."""
-    T, r, mu = 0.18, 0.040, 0.5
-    squeeze = T / (2 * r)              # one servo drives both fingers through the 1:1 gear pair: torque shared by the two fingers
+    """Holding capacity of the geared two-finger gripper: one MG996R drives both fingers through a 1:1 gear pair,
+    friction grip with TPU pads (mu 0.5 ASSUMED), two contacts, pad centre 46 mm from the finger pivot."""
+    T, r, mu = GRIP_SERVO["T_usable"], GRIP_SERVO["r_pad"], 0.5
+    squeeze = T / (2 * r)              # servo torque shared by the two fingers (gear pair)
     hold_N = 2 * mu * squeeze          # two friction contacts
-    return dict(squeeze_per_finger_N=round(squeeze, 2), friction_hold_N=round(hold_N, 2), hold_kg=round(hold_N / G, 3))
+    return dict(servo=GRIP_SERVO["name"], squeeze_per_finger_N=round(squeeze, 2), friction_hold_N=round(hold_N, 2), hold_kg=round(hold_N / G, 3))
 
 
-RATED_PAYLOAD_KG = 0.15      # set by the gripper (friction hold ~0.23 kg at SF 1 -> SF 1.5); the actuators alone would allow ~0.9 kg
+RATED_PAYLOAD_KG = 0.30      # gripper friction hold ~0.45 kg -> SF 1.5; tipping SF >= 2 at full reach; actuators allow > 0.7 kg
 
 
 def summary():

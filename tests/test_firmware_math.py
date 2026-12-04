@@ -24,6 +24,7 @@ int main() {
   double pts[][2] = {{250, 200}, {300, 118}, {150, 300}, {120, 60}, {400, 118}};
   for (auto &p : pts) { double t1, t2; int ok = ik(p[0], p[1], t1, t2); printf("I %.1f %.1f %d %.6f %.6f\n", p[0], p[1], ok, ok ? t1 : 0, ok ? t2 : 0); }
   long d[3] = {1000, -400, 50}; double vm[3] = {1333, 1333, 445}, v[3]; syncSpeeds(d, vm, v); printf("V %.4f %.4f %.4f\n", v[0], v[1], v[2]);
+  double am[3] = {3000, 3000, 890}, a[3]; syncAccels(v, am, a); printf("A %.4f %.4f %.4f\n", a[0], a[1], a[2]);
 }
 '''
 
@@ -78,6 +79,14 @@ def test_ik(out):
             fw_ok = r[3] == "1"
             if fw_ok:
                 assert py is not None and float(r[4]) == pytest.approx(py[0], abs=1e-6) and float(r[5]) == pytest.approx(py[1], abs=1e-6)
+
+
+def test_sync_accels(out):
+    v = [float(x) for x in next(r for r in out if r[0] == "V")[1:]]
+    a = [float(x) for x in next(r for r in out if r[0] == "A")[1:]]
+    ramps = [vi / ai for vi, ai in zip(v, a)]
+    assert ramps == pytest.approx([ramps[0]] * 3)              # identical ramp times -> axes start and stop together
+    assert all(ai <= am + 1e-6 for ai, am in zip(a, (3000, 3000, 890)))
 
 
 def test_sync_speeds(out):

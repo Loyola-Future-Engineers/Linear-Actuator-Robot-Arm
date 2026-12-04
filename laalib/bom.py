@@ -26,10 +26,12 @@ ARM = [
     ("E02", "CNC Shield V3 + 3 x A4988 drivers", "X shoulder, Y elbow, Z base", "-", "-", 1, 15.0, "electronics retailer",
      "add heatsinks; set Vref before connecting motors"),
     ("E03", "12 V 5 A power supply + DC jack", "", "-", "-", 1, 20.0, "electronics retailer", ""),
-    ("E04", "Buck converter 12 -> 5 V 3 A", "servo supply", "-", "-", 1, 5.0, "electronics retailer", ""),
+    ("E04", "Buck converter 12 -> 5 V 5 A (XL4015 type)", "servo supply (MG996R stalls at ~2.5 A)", "-", "-", 1, 7.0, "electronics retailer",
+     "set to 5.0-5.5 V before connecting the servos"),
     ("E05", "Latching E-stop 22 mm, 2 x NC", "pole 1 cuts the 12 V motor feed; pole 2 sense loop", "22", "-", 1, 9.0, "electronics retailer", ""),
     ("E06", "Rocker switch + inline 5 A fuse", "", "-", "-", 1, 4.0, "electronics retailer", ""),
-    ("E07", "MG90S metal-gear micro servo", "wrist roll + gripper", "22.8 x 12.2 x 28", "-", 2, 7.0, "hobby retailer", ""),
+    ("E07", "MG90S metal-gear micro servo", "wrist roll", "22.8 x 12.2 x 28", "-", 1, 7.0, "hobby retailer", ""),
+    ("E11", "MG996R metal-gear servo", "gripper (drives the left finger gear directly)", "40.7 x 19.7 x 42.9", "-", 1, 12.0, "hobby retailer", ""),
     ("E08", "Analog thumb joystick module", "", "-", "-", 2, 3.0, "electronics retailer", ""),
     ("E09", "Push button 12 mm + microswitch (base home cam)", "", "-", "-", 1, 2.0, "electronics retailer", ""),
     ("E10", "8-core cable 1.5 m, Dupont / JST leads, heat-shrink", "joystick box + wiring", "-", "-", 1, 12.0, "electronics retailer", ""),
@@ -44,6 +46,8 @@ ARM = [
     ("H06", "6 mm steel rod 300 mm + 8 e-clips", "actuator pins G1 74, P1 56, G2 56, P2 69 mm", "6", "steel", 1, 6.0, "metal supplier", ""),
     ("H07", "M3 / M4 screws, nuts, heat-set inserts, rubber feet", "", "-", "steel", 1, 15.0, "hardware", ""),
     ("H08", "TPU pad strip / grip tape", "gripper finger pads", "-", "TPU", 1, 2.0, "hobby retailer", ""),
+    ("H09", "Steel ballast 0.5 kg (M10 washers or steel shot)", "in the ballast box: stability with the rated payload", "-", "steel", 1, 6.0,
+     "hardware", ""),
 ]
 
 

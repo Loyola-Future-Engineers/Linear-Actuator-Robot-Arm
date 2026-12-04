@@ -259,27 +259,41 @@ def wrist_bracket():
     return b.cut(cyl_y(1.7, 40, x=0.0, z=15.0)).cut(cyl_y(1.7, 40, x=0.0, z=-15.0))
 
 
+GRIP_PIVOT_X, GRIP_PIVOT_Y = 38.0, 7.0        # finger pivots in the palm frame (14 T, m 1 gears: centres 14 mm apart)
+
+
 def gripper_base():
-    """Gripper palm: bolts to the wrist servo horn; second MG90S drives two meshing finger gears."""
-    g = box(40.0, 40.0, 6.0, x=20.0).edges("|Z").fillet(4)
-    for sy in (-1, 1):
-        g = g.cut(cyl_z(2.1, 10, x=34.0, y=sy * 7.0, z0=-5))
-    return g.cut(box(23.0, 12.6, 10, x=14.0))
+    """Gripper palm (x 0..56, bolts to the wrist-roll horn at x = 0).  An MG996R stands upside down on four 7 mm
+    standoffs (flange screws, M3); its output shaft drops through the palm straight into the LEFT finger gear, the
+    right finger turns on an M3 shoulder screw and is driven by the gear mesh, so the jaws close symmetrically."""
+    g = box(56.0, 44.0, 6.0, x=28.0).edges("|Z").fillet(5)
+    for sx in (3.55, 52.05):
+        for sy in (2.0, 12.0):
+            g = g.union(cyl_z(3.5, 7.0, x=sx, y=sy, z0=3.0 - 0.01).cut(cyl_z(1.25, 10, x=sx, y=sy, z0=2)))
+    g = g.cut(cyl_z(6.3, 10, x=GRIP_PIVOT_X, y=GRIP_PIVOT_Y, z0=-5))            # servo shaft boss
+    g = g.cut(cyl_z(1.6, 10, x=GRIP_PIVOT_X, y=-GRIP_PIVOT_Y, z0=-5))           # right finger pivot (M3 shoulder screw)
+    for sz in (-1, 1):
+        g = g.cut(cyl_z(1.0, 10, x=4.0, y=sz * 8.0, z0=-5))                     # horn screws (M2)
+    return g.cut(box(14.0, 20.0, 10, x=16.0, y=-12.0))                          # lightening / cable window
 
 
 def gripper_finger(side=1):
-    """Finger with a 14 T sector gear at its root (meshes with the other finger); TPU pad face."""
+    """Finger (local frame at its pivot): 14 T module-1 gear root, 48 mm arm, inward pad (TPU strip 2 mm).  At zero
+    rotation the pad faces meet on the centre line; the left finger's bore takes the servo spline, the right's an M3."""
     teeth = 14
     rp = teeth * 1.0 / 2
     pts = []
+    phase = -math.pi / 2 * side + (math.pi / teeth if side < 0 else 0.0)   # tooth on the mesh line (left) / gap (right)
     for k in range(teeth):
-        a0 = 2 * math.pi * k / teeth
+        a0 = 2 * math.pi * k / teeth + phase
         for da, r in ((-0.30, rp - 1.25), (-0.17, rp + 1.0), (0.17, rp + 1.0), (0.30, rp - 1.25)):
             a = a0 + da * 2 * math.pi / teeth
             pts.append((r * math.cos(a), r * math.sin(a)))
     gear = cq.Workplane("XY").polyline(pts).close().extrude(5.0).translate((0, 0, -2.5))
-    f = gear.union(box(48.0, 6.0, 5.0, x=24.0, y=side * 4.0)).union(box(8.0, 10.0, 5.0, x=48.0, y=side * 7.0))
-    return f.cut(cyl_z(2.1, 10, z0=-5))
+    arm = box(44.0, 6.0, 5.0, x=4.0 + 22.0, y=-side * 2.0)
+    pad = box(14.0, 4.5, 5.0, x=46.0, y=-side * (GRIP_PIVOT_Y - 2.25 - 0.5))
+    f = gear.union(arm).union(pad)
+    return f.cut(cyl_z(3.0 if side > 0 else 1.6, 10, z0=-5))
 
 
 def base_tray(W=240.0, H=45.0, wall=3.0):
@@ -293,6 +307,15 @@ def base_tray(W=240.0, H=45.0, wall=3.0):
     for sx in (-1, 1):
         for sy in (-1, 1):
             b = b.union(cyl_z(6.0, H - wall, sx * (W / 2 - 12), sy * (W / 2 - 12), -H + wall).cut(cyl_z(1.7, 12, sx * (W / 2 - 12), sy * (W / 2 - 12), -10)))
+    return b
+
+
+def ballast_box(L=90.0, W=60.0, H=24.0, wall=2.0):
+    """Lidded box in the base tray for 0.5 kg of steel ballast (M10 washers or steel shot): raises the tipping safety
+    factor at full reach with the rated 300 g payload from 1.6 to 2.1.  Screws to the tray floor (2 x M3)."""
+    b = box(L, W, H, z=H / 2).edges("|Z").fillet(3).cut(box(L - 2 * wall, W - 2 * wall, H, z=H / 2 + wall))
+    for sx in (-1, 1):
+        b = b.cut(cyl_z(1.7, 5, x=sx * (L / 2 - 8), z0=-1))
     return b
 
 
@@ -343,6 +366,12 @@ def gt2_20():
 
 def mg90s():
     return box(22.8, 12.2, 22.7, z=11.35).union(box(32.2, 12.2, 2.5, z=17.15)).union(box(22.8, 12.2, 4.0, z=24.7)).union(cyl_z(2.4, 3, x=5.5, z0=26.7))
+
+
+def mg996r():
+    """MG996R standard servo (body 40.7 x 19.7 x 36.1, flange 54 long at z 26.6, output 10.2 mm off-centre)."""
+    b = box(40.7, 19.7, 36.1, z=18.05).union(box(54.0, 19.7, 2.5, z=27.85)).union(cyl_z(6.0, 3.9, x=10.2, z0=36.1))
+    return b.union(cyl_z(2.9, 4.0, x=10.2, z0=40.0))
 
 
 def pin(d=8.0, L=60.0, y=0.0):

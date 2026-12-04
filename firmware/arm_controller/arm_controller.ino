@@ -1,5 +1,5 @@
 // Linear-actuator robot arm - Arduino Uno + CNC Shield V3 (3 x A4988, half step).
-//   X = shoulder actuator, Y = elbow actuator, Z = base rotation.  Servos: wrist roll D12, gripper D13.
+//   X = shoulder actuator, Y = elbow actuator, Z = base rotation.  Servos: wrist roll D12 (MG90S), gripper D13 (MG996R).
 //   Joysticks: A0 base yaw rate, A1 reach (wrist x), A2 height (wrist z), A3 wrist roll.  A4 gripper button.
 //   A5 E-stop sense (NC loop to GND: HIGH = tripped).  Endstops (NC, to GND): D9 shoulder, D10 elbow, D11 base cam.
 //   The E-stop also cuts the 12 V motor supply in hardware; this sense input only stops the planner.
@@ -19,6 +19,7 @@ Servo roll, grip;
 const double V_ACT = 1333.0, A_ACT = 3000.0;          // steps/s (6.7 mm/s), steps/s^2
 const double V_BASE = 30.0 * arm::BASE_STEPS_PER_DEG, A_BASE = 60.0 * arm::BASE_STEPS_PER_DEG;
 const int DEADBAND = 60;
+const int GRIP_OPEN = 20, GRIP_CLOSED = 120;          // MG996R angles; set GRIP_CLOSED so the pads just meet (calibration step 7)
 bool homed = false, estop = false, gripClosed = false;
 double t1 = 0, t2 = 0, yaw = 0, wx = 0, wz = 0, rollDeg = 90;
 unsigned long lastJoy = 0;
@@ -75,7 +76,10 @@ bool moveJoints(double a1, double a2, double ay, bool wait) {
   long d[3] = {tgt[0] - sh.currentPosition(), tgt[1] - el.currentPosition(), tgt[2] - bs.currentPosition()};
   double vmax[3] = {V_ACT, V_ACT, V_BASE}, v[3];
   arm::syncSpeeds(d, vmax, v);
+  double amax[3] = {A_ACT, A_ACT, A_BASE}, acc[3];
+  arm::syncAccels(v, amax, acc);
   sh.setMaxSpeed(max(v[0], 1.0)); el.setMaxSpeed(max(v[1], 1.0)); bs.setMaxSpeed(max(v[2], 1.0));
+  sh.setAcceleration(max(acc[0], 10.0)); el.setAcceleration(max(acc[1], 10.0)); bs.setAcceleration(max(acc[2], 10.0));
   sh.moveTo(tgt[0]); el.moveTo(tgt[1]); bs.moveTo(tgt[2]);
   t1 = a1; t2 = a2; yaw = ay;
   if (wait) while (sh.distanceToGo() || el.distanceToGo() || bs.distanceToGo()) { if (!service()) return false; }
@@ -118,7 +122,7 @@ void command(String s) {
   }
   if (s == "off") { digitalWrite(EN, HIGH); Serial.println(F("steppers disabled (T8x2 screws are self-locking; base is free)")); return; }
   if (s == "reset") { if (digitalRead(ESTOP) == LOW) { estop = false; Serial.println(F("reset - home again")); } return; }
-  if (s.startsWith("grip ")) { double g = constrain(s.substring(5).toFloat(), 0, 1); grip.write((int)(20 + 110 * g)); return; }
+  if (s.startsWith("grip ")) { double g = constrain(s.substring(5).toFloat(), 0, 1); grip.write((int)(GRIP_OPEN + (GRIP_CLOSED - GRIP_OPEN) * g)); return; }
   if (s.startsWith("roll ")) { rollDeg = constrain(s.substring(5).toFloat(), 0, 180); roll.write((int)rollDeg); return; }
   double a = 0, b = 0, c = 0;
   if (s.startsWith("go ") || s.startsWith("j ")) {
@@ -145,7 +149,7 @@ void setup() {
   for (uint8_t p : inputs) pinMode(p, INPUT_PULLUP);
   sh.setMaxSpeed(V_ACT); sh.setAcceleration(A_ACT); el.setMaxSpeed(V_ACT); el.setAcceleration(A_ACT);
   bs.setMaxSpeed(V_BASE); bs.setAcceleration(A_BASE);
-  roll.attach(SERVO_ROLL); grip.attach(SERVO_GRIP); roll.write(90); grip.write(20);
+  roll.attach(SERVO_ROLL); grip.attach(SERVO_GRIP); roll.write(90); grip.write(GRIP_OPEN);
   Serial.println(F("linear-actuator arm: send 'home'"));
 }
 
@@ -154,7 +158,7 @@ void loop() {
   while (Serial.available()) { char c = Serial.read(); if (c == '\n') { command(line); line = ""; } else line += c; }
   static bool lastBtn = HIGH;
   bool b = digitalRead(BTN_GRIP);
-  if (b == LOW && lastBtn == HIGH) { gripClosed = !gripClosed; grip.write(gripClosed ? 130 : 20); delay(20); }
+  if (b == LOW && lastBtn == HIGH) { gripClosed = !gripClosed; grip.write(gripClosed ? GRIP_CLOSED : GRIP_OPEN); delay(20); }
   lastBtn = b;
   joystick();
   service();

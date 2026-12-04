@@ -121,6 +121,7 @@ class ArmAsm:
         # fixed base
         cq("base_tray", "base_tray", "pla", I, "Base tray (electronics, E-stop)", "base", "base", 1)
         cq("base_plate", "base_plate", "pla", I, "Base plate 240 x 240", "base", "base", 1)
+        cq("ballast_box", "ballast_box", "pla", T_translate(45.0, -70.0, -42.0), "Ballast box (0.5 kg steel)", "base", "base", 1)
         add(Part("lazy_susan", "", "hardware", CQ("lazy_susan"), T_translate(0, 0, C.Z_PLATE), desc="6 in lazy-susan bearing", category="base",
                  group="base", step=2))
         add(Part("base_motor", "", "commercial", CQ("nema17"), T_translate(C.BASE_MOTOR_X, 0, 0.0),
@@ -156,11 +157,11 @@ class ArmAsm:
         roll = 0.0
         TG = TE @ T_translate(L2 + 14.5, 0, -5.5) @ T_rot("x", roll)     # on the wrist-servo horn
         cq("gripper_base", "gripper_base", "pla", TG, "Gripper palm", "gripper", "arm", 8)
-        add(Part("gripper_servo", "", "commercial", CQ("mg90s"), TG @ T_translate(14.0, 0, 3.0) @ T_rot("z", 90), desc="MG90S (gripper)", category="gripper",
-                 group="arm", step=8))
-        ang = 25.0 - 25.0 * grip
+        add(Part("gripper_servo", "", "commercial", CQ("mg996r"), TG @ T_translate(C.GRIP_PIVOT_X - 10.2, C.GRIP_PIVOT_Y, 39.1) @ T_rot("x", 180),
+                 desc="MG996R (gripper)", category="gripper", group="arm", step=8))
+        ang = 28.0 - 26.0 * grip                       # 28 deg open .. 2 deg (pads 1 mm apart) closed
         for s, lab in ((1, "left"), (-1, "right")):
-            cq(f"finger_{lab}", "gripper_finger", "pla", TG @ T_translate(34.0, s * 7.0, -6.0) @ Rz(s * ang + (180.0 / 14 if s < 0 else 0.0)),
+            cq(f"finger_{lab}", "gripper_finger", "pla", TG @ T_translate(C.GRIP_PIVOT_X, s * C.GRIP_PIVOT_Y, -6.5) @ Rz(s * ang),
                "Gripper finger (geared)", "gripper", "arm", 8, side=s)
         # actuators
         G1 = np.array(MOUNT.G1)

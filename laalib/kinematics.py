@@ -2,7 +2,7 @@
 
   S  shoulder pivot (0, Z_S)        theta1 = upper-arm angle from horizontal
   E  elbow = S + L1 (cos t1, sin t1)  theta2 = forearm angle relative to the upper arm (negative = folding down)
-  W  wrist = E + L2 (cos(t1 + t2), sin(t1 + t2)); the gripper (L3) is kept level by the wrist servo (or set by the user)
+  W  wrist = E + L2 (cos(t1 + t2), sin(t1 + t2)); the gripper (L3) points along the forearm; the wrist servo rolls it
 
 Shoulder actuator: ground pivot G1 (on the base tower, fixed) to pin P1 on the upper arm (local coords a1, b1).
 Elbow actuator: pin G2 on the upper arm (local a2, b2) to a lever pin P2 on the forearm (local -c, d: behind the elbow).
@@ -18,7 +18,7 @@ import numpy as np
 from .actuator import VARIANTS
 
 Z_S = 118.0            # shoulder pivot height above the base plate
-L1, L2, L3 = 200.0, 170.0, 85.0
+L1, L2, L3 = 200.0, 170.0, 100.0     # L3: wrist point (forearm end) to the finger-pad centre
 T1_RANGE = (10.0, 95.0)        # deg
 T2_RANGE = (-140.0, -30.0)     # deg (relative)
 

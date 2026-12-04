@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ACT_COMMON = [("act_rear_clevis", "act_rear_clevis", {}, "act_small", 1), ("act_motor_plate", "act_motor_plate", {}, "act_small", 1),
               ("act_nut_carrier", "act_nut_carrier", {}, "carrier", 1), ("act_front_cap", "act_front_cap", {}, "act_small", 1),
               ("act_rod_end", "act_rod_end", {}, "act_small", 1)]
-ARM_PARTS = [("base_plate", "base_plate", {}, "base", 1), ("base_tray", "base_tray", {}, "enclosure", 1), ("turntable_disk", "turntable_disk", {}, "disk", 1),
+ARM_PARTS = [("base_plate", "base_plate", {}, "base", 1), ("base_tray", "base_tray", {}, "enclosure", 1), ("ballast_box", "ballast_box", {}, "enclosure", 1), ("turntable_disk", "turntable_disk", {}, "disk", 1),
              ("tower_plate_left", "tower_plate", dict(side=1), "plate", 1),
              ("tower_plate_right", "tower_plate", dict(side=-1), "plate", 1), ("upper_arm_plate_left", "upper_arm_plate", dict(side=1), "plate", 1),
              ("upper_arm_plate_right", "upper_arm_plate", dict(side=-1), "plate", 1), ("forearm_plate_left", "forearm_plate", dict(side=1), "plate", 1),
