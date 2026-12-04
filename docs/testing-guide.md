@@ -25,7 +25,7 @@ Nothing in this repository has been physically tested yet. The procedures below 
 1. **Limits:** before connecting motors, check that every limit switch reads HIGH when pressed (`status`). Then test homing with the motors connected and the arm supported.
 2. **Joint accuracy:** visit 5 poses with `j t1 t2 yaw` and measure the angles with a digital level (calibration step 5). Record the error.
 3. **Workspace limit:** command poses just inside and just outside the coupled limit (for example `j 20 -50 0`, allowed; `j 20 -70 0`, rejected).
-4. **Payload:** at full reach (`go 370 118 0`, wrist at shoulder height), hang 50 g, 100 g, 150 g, then 200 g from the gripper. Move between `j 10 -30 0` and `j 30 -50 0` and check homing error afterwards. **Prediction:** the actuators carry over 0.9 kg; the gripper friction limit is about 0.23 kg.
-5. **Stability:** unclamped, at full reach over the flat edge with 200 g. Predicted tipping safety factor is 2.3. Push down on the gripper with a spring scale until the base lifts, and record the force.
+4. **Payload:** at full reach (`j 10 -30 0`), grip 100 g, 200 g, then 300 g test weights. Move between `j 10 -30 0` and `j 30 -50 0`, then check the homing error. **Prediction:** the actuators carry over 0.8 kg; the gripper friction limit is about 0.44 kg.
+5. **Stability:** unclamped, ballast fitted, at full reach over the flat edge with 300 g. The predicted tipping safety factor is 2.1. Push down on the gripper with a spring scale until the base lifts, and record the force.
 6. **E-stop:** press it during a coordinated move. All three motors must stop at once, the arm must hold position, and `status` must show estop 1.
 7. **Current:** measure the 12 V supply current in each state and compare with `charts/power_consumption.png`.

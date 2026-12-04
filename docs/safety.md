@@ -16,5 +16,5 @@
   * servos are powered from a separate buck converter, not the Uno regulator;
   * never connect or disconnect a stepper while its driver is powered, because that destroys the A4988.
 * **Thermal:** stepper cases can reach 60 °C. Loaded parts are PETG. Use `off` (disable drivers) when idle; the screws hold the pose.
-* **Payload:** rated 150 g (see the engineering report). Do not lift heavy, sharp or hot objects. Clamp the base to the table for anything above the rated payload or for fast base moves.
+* **Payload:** rated 300 g (see the engineering report). Keep the 0.5 kg ballast fitted in the base. Do not lift heavy, sharp or hot objects. Clamp the base to the table for anything above the rated payload or for fast base moves.
 * **Supervision:** this is an educational desktop robot, not a certified machine. Use it supervised, at a clear desk.

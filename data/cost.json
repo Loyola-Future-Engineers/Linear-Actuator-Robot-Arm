@@ -1,7 +1,7 @@
 {
  "actuator": 44.96,
- "arm_without_actuators": 184.09,
- "arm_total": 274.01,
+ "arm_without_actuators": 197.46,
+ "arm_total": 287.38,
  "filament_g_actuator": 88,
- "filament_g_arm": 573
+ "filament_g_arm": 588
 }

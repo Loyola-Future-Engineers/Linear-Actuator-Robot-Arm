@@ -11,7 +11,7 @@ All custom parts are FDM-printed and every part fits a 250 mm cube. The largest 
 | base | base plate | PLA | 0.24 | 4 | 25 % | flat | none |
 | disk | turntable disk | PETG | 0.20 | 4 | 40 % | flat, lug up | none |
 | gripper | palm, fingers | PETG | 0.20 | 4 | 50 % | flat | none |
-| enclosure | base tray, joystick box | PLA | 0.20 | 3 | 20 % | open side up | none |
+| enclosure | base tray, ballast box, joystick box | PLA | 0.20 | 3 | 20 % | open side up | none |
 
 **Why PETG for loaded parts:**
 * PETG creeps less than PLA under sustained load.

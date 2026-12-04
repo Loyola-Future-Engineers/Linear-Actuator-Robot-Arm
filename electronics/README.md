@@ -26,9 +26,9 @@ headers (D12, D13, A0 to A5) cover every function, so no other board is needed. 
 | A5 | SCL header | E-stop sense loop (NC to GND; HIGH = tripped) |
 
 ## Power
-* 12 V 5 A supply -> 5 A fuse -> rocker switch -> E-stop pole 1 -> CNC shield VMOT. The Uno runs from VIN before the E-stop, so it keeps
+* 12 V 5 A supply → 5 A fuse → rocker switch → E-stop pole 1 → CNC shield VMOT. The Uno runs from VIN before the E-stop, so it keeps
   reporting state after a stop.
-* A 12 -> 5 V 3 A buck powers both servos (MG90S stall current is about 0.7 A each). Its ground is common with the Uno.
+* A 12 → 5 V **5 A** buck powers both servos: the MG996R gripper stalls at about 2.5 A and the MG90S wrist at about 0.7 A. Its ground is common with the Uno.
 * Estimated currents: see `charts/power_consumption.png`. The worst case (3 steppers moving plus both servos stalled) is about 2.4 A at 12 V.
 
 ## Feedback

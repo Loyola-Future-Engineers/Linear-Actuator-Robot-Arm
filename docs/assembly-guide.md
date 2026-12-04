@@ -20,14 +20,14 @@ Wiring: put both switches in series, normally-closed, on one 2-pin lead (arm con
 
 | Step | Image | Work |
 |---|---|---|
-| 1 | ![](images/assembly/arm_step01.png) | Mount the Uno + CNC shield, buck converter, fuse and E-stop in the base tray. Bolt the base plate to the tray (4 × M3 into the corner posts). |
+| 1 | ![](images/assembly/arm_step01.png) | Mount the Uno + CNC shield, buck converter, fuse and E-stop in the base tray. Screw the ballast box to the tray floor and fill it with 0.5 kg of steel washers or shot. Bolt the base plate to the tray (4 × M3 into the corner posts). |
 | 2 | ![](images/assembly/arm_step02.png) | Hang the base NEMA 17 under the plate (4 × M3; shaft up through the hole) and fit the 20 T pulley 14 mm above the plate. Bolt the lazy susan's lower ring to the plate. |
 | 3 | ![](images/assembly/arm_step03.png) | Glue the GT2 belt teeth-out round the turntable rim; clamp the joint with 2 × M3. Bolt the turntable to the lazy susan's upper ring with the centre M8 pivot bolt. Slide the motor (slotted holes) until the pulley meshes snugly with the belt. The turntable lug and the base-plate post form the ±172° hard stop. |
 | 4 | ![](images/assembly/arm_step04.png) | Bolt both tower plates to the turntable (2 × M3 each) and press a 608 into each tower. |
 | 5 | ![](images/assembly/arm_step05.png) | Press 608s into the upper-arm plates. Join the plates and towers with the two 8 mm shoulder stub pins (one per side, e-clip). The space between the plates is left clear for the actuators. |
 | 6 | ![](images/assembly/arm_step06.png) | Fit the forearm plates outside the upper-arm plates on the 8 mm elbow stub pins. |
 | 7 | ![](images/assembly/arm_step07.png) | Bolt the wrist bracket between the forearm plate ends and fit the wrist-roll MG90S. |
-| 8 | ![](images/assembly/arm_step08.png) | Mount the gripper palm on the servo horn, fit the gripper servo, then fit the geared fingers 14 teeth apart with the fingers open. Stick on the TPU pads. |
+| 8 | ![](images/assembly/arm_step08.png) | Mount the gripper palm on the wrist-servo horn (2 × M2). Screw the MG996R upside down onto the four palm standoffs (M3) so its shaft drops through the palm. Press the left finger onto the shaft spline (horn screw) and fit the right finger on an M3 shoulder screw, meshing the gears with both fingers fully open. Stick on the TPU pads. |
 | 9 | ![](images/assembly/arm_step09.png) | **Shoulder actuator:** pin the rear clevis to the tower at G1 (74 mm pin) and the rod end to the upper-arm plates at P1 (56 mm pin). |
 | 10 | ![](images/assembly/arm_step12.png) | **Elbow actuator:** pin the rear clevis to the upper-arm plates at G2 (56 mm pin) and the rod end to the forearm lever at P2 (69 mm pin). Route the motor and switch leads along the plates to the base. |
 

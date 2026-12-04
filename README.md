@@ -16,15 +16,15 @@ A desktop robotic arm whose shoulder and elbow are driven by **custom, 3D-printa
 
 | Item | Value |
 |---|---|
-| Reach | 439 mm gripper tip from the base axis (L1 200, L2 170, L3 85); shoulder 118 mm above the plate |
+| Reach | 454 mm to the finger pads from the base axis (L1 200, L2 170, L3 100); shoulder 118 mm above the plate |
 | Joints | base ±160° (hard stop about ±172°), shoulder 10–95°, elbow −140 to −30° plus a coupled workspace limit, wrist roll 180°, gripper |
 | Actuators | 2 × LA-80: 80 mm stroke, 6.7 mm/s, 99 N push/pull (SF 2), self-locking T8×2 screw, 5 µm resolution |
-| Payload | **150 g rated** (gripper-limited). The actuators alone could carry ≥ 0.87 kg anywhere in the workspace |
-| Stability | tipping safety factor 2.3 at full reach with 200 g, unclamped |
-| Controller | Arduino Uno + CNC Shield V3 (3 × A4988, half step), 2 × MG90S, 2 joysticks, E-stop |
+| Payload | **300 g rated** (MG996R gripper, tipping margin ≥ 2). The actuators alone could carry ≥ 0.8 kg anywhere in the workspace |
+| Stability | tipping safety factor 2.1 at full reach with 300 g, unclamped (0.5 kg steel ballast in the base) |
+| Controller | Arduino Uno + CNC Shield V3 (3 × A4988, half step), MG90S wrist roll, MG996R gripper, 2 joysticks, E-stop |
 | Power | 12 V 5 A; 0.5 A idle, about 2 A in a coordinated move |
-| Cost | about **$274 CAD** total (one actuator about $45) |
-| Printed | 573 g arm structure + 88 g per actuator (PETG for loaded parts, PLA for the base and enclosures); all parts ≤ 250 mm |
+| Cost | about **$287 CAD** total (one actuator about $45) |
+| Printed | 588 g arm structure + 88 g per actuator (PETG for loaded parts, PLA for the base and enclosures); all parts ≤ 250 mm |
 
 ## Design highlights
 * **Integrated-screw NEMA 17 actuators:**
@@ -38,7 +38,7 @@ A desktop robotic arm whose shoulder and elbow are driven by **custom, 3D-printa
   * moment arms are largest where the gravity torque is largest.
 * **Exact clearance model:**
   * both actuators share the mid-plane, so their outlines are checked in 2-D;
-  * the 3-D check found **0 interferences in 52 cases** (`tools/validate.py`).
+  * the 3-D check found **0 interferences in 51 cases** (`tools/validate.py`).
 * **Coupled workspace limit:**
   * the firmware refuses poses that would put the gripper into the base;
   * moves are re-routed when a straight joint path would cut the limit.

@@ -2,10 +2,11 @@ Part ID,Component,Description,Dimensions (mm),Material,Qty,Unit cost (CAD),Total
 E01,Arduino Uno R3 (or compatible),controller (Uno chosen per the project requirements),69 x 53,-,1,18.00,18.00,electronics retailer,,
 E02,CNC Shield V3 + 3 x A4988 drivers,"X shoulder, Y elbow, Z base",-,-,1,15.00,15.00,electronics retailer,,add heatsinks; set Vref before connecting motors
 E03,12 V 5 A power supply + DC jack,,-,-,1,20.00,20.00,electronics retailer,,
-E04,Buck converter 12 -> 5 V 3 A,servo supply,-,-,1,5.00,5.00,electronics retailer,,
+E04,Buck converter 12 -> 5 V 5 A (XL4015 type),servo supply (MG996R stalls at ~2.5 A),-,-,1,7.00,7.00,electronics retailer,,set to 5.0-5.5 V before connecting the servos
 E05,"Latching E-stop 22 mm, 2 x NC",pole 1 cuts the 12 V motor feed; pole 2 sense loop,22,-,1,9.00,9.00,electronics retailer,,
 E06,Rocker switch + inline 5 A fuse,,-,-,1,4.00,4.00,electronics retailer,,
-E07,MG90S metal-gear micro servo,wrist roll + gripper,22.8 x 12.2 x 28,-,2,7.00,14.00,hobby retailer,,
+E07,MG90S metal-gear micro servo,wrist roll,22.8 x 12.2 x 28,-,1,7.00,7.00,hobby retailer,,
+E11,MG996R metal-gear servo,gripper (drives the left finger gear directly),40.7 x 19.7 x 42.9,-,1,12.00,12.00,hobby retailer,,
 E08,Analog thumb joystick module,,-,-,2,3.00,6.00,electronics retailer,,
 E09,Push button 12 mm + microswitch (base home cam),,-,-,1,2.00,2.00,electronics retailer,,
 E10,"8-core cable 1.5 m, Dupont / JST leads, heat-shrink",joystick box + wiring,-,-,1,12.00,12.00,electronics retailer,,
@@ -18,17 +19,19 @@ H05,8 mm steel rod 150 mm,"shoulder / elbow stub pins (2 x 17, 2 x 14.5 mm) + sp
 H06,6 mm steel rod 300 mm + 8 e-clips,"actuator pins G1 74, P1 56, G2 56, P2 69 mm",6,steel,1,6.00,6.00,metal supplier,,
 H07,"M3 / M4 screws, nuts, heat-set inserts, rubber feet",,-,steel,1,15.00,15.00,hardware,,
 H08,TPU pad strip / grip tape,gripper finger pads,-,TPU,1,2.00,2.00,hobby retailer,,
+H09,Steel ballast 0.5 kg (M10 washers or steel shot),in the ballast box: stability with the rated payload,-,steel,1,6.00,6.00,hardware,,
 P01,base_plate,printed,240.0 x 240.0 x 12.0,PLA,1,4.15,4.15,printed in-house,,"~166.1 g each; 0.24 mm, 4 walls, 25 %; flat; supports: none"
 P02,base_tray,printed,240.0 x 240.0 x 45.0,PLA,1,3.30,3.30,printed in-house,,"~131.9 g each; 0.2 mm, 3 walls, 20 %; open side up; supports: none"
-P03,turntable_disk,printed,170.0 x 169.5 x 12.2,PETG,1,2.64,2.64,printed in-house,,"~94.4 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P04,tower_plate_left,printed,110.0 x 85.0 x 13.0,PETG,1,0.74,0.74,printed in-house,,"~26.5 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P05,tower_plate_right,printed,110.0 x 85.0 x 13.0,PETG,1,0.74,0.74,printed in-house,,"~26.5 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P06,upper_arm_plate_left,printed,247.9 x 82.4 x 5.0,PETG,1,0.99,0.99,printed in-house,,"~35.3 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P07,upper_arm_plate_right,printed,247.9 x 82.4 x 5.0,PETG,1,0.99,0.99,printed in-house,,"~35.3 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P08,forearm_plate_left,printed,227.2 x 27.7 x 4.0,PETG,1,0.35,0.35,printed in-house,,"~12.6 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P09,forearm_plate_right,printed,227.2 x 27.7 x 4.0,PETG,1,0.35,0.35,printed in-house,,"~12.6 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P10,wrist_bracket,printed,61.0 x 36.0 x 4.0,PETG,1,0.13,0.13,printed in-house,,"~4.8 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
-P11,gripper_palm,printed,40.0 x 40.0 x 6.0,PETG,1,0.18,0.18,printed in-house,,"~6.3 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
-P12,gripper_finger_left,printed,60.0 x 19.9 x 5.0,PETG,1,0.05,0.05,printed in-house,,"~1.9 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
-P13,gripper_finger_right,printed,60.0 x 19.9 x 5.0,PETG,1,0.05,0.05,printed in-house,,"~1.9 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
-P14,joystick_box,printed,120.0 x 70.0 x 34.0,PLA,1,0.43,0.43,printed in-house,,"~17.1 g each; 0.2 mm, 3 walls, 20 %; open side up; supports: none"
+P03,ballast_box,printed,90.0 x 60.0 x 24.0,PLA,1,0.25,0.25,printed in-house,,"~10.2 g each; 0.2 mm, 3 walls, 20 %; open side up; supports: none"
+P04,turntable_disk,printed,170.0 x 169.5 x 12.2,PETG,1,2.64,2.64,printed in-house,,"~94.4 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P05,tower_plate_left,printed,110.0 x 85.0 x 13.0,PETG,1,0.74,0.74,printed in-house,,"~26.5 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P06,tower_plate_right,printed,110.0 x 85.0 x 13.0,PETG,1,0.74,0.74,printed in-house,,"~26.5 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P07,upper_arm_plate_left,printed,247.9 x 82.4 x 5.0,PETG,1,0.99,0.99,printed in-house,,"~35.3 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P08,upper_arm_plate_right,printed,247.9 x 82.4 x 5.0,PETG,1,0.99,0.99,printed in-house,,"~35.3 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P09,forearm_plate_left,printed,227.2 x 27.7 x 4.0,PETG,1,0.35,0.35,printed in-house,,"~12.6 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P10,forearm_plate_right,printed,227.2 x 27.7 x 4.0,PETG,1,0.35,0.35,printed in-house,,"~12.6 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P11,wrist_bracket,printed,61.0 x 36.0 x 4.0,PETG,1,0.13,0.13,printed in-house,,"~4.8 g each; 0.2 mm, 4 walls, 40 %; flat; supports: none"
+P12,gripper_palm,printed,56.0 x 44.0 x 13.0,PETG,1,0.30,0.30,printed in-house,,"~10.8 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
+P13,gripper_finger_left,printed,60.9 x 16.0 x 5.0,PETG,1,0.05,0.05,printed in-house,,"~1.7 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
+P14,gripper_finger_right,printed,61.0 x 15.8 x 5.0,PETG,1,0.05,0.05,printed in-house,,"~1.8 g each; 0.2 mm, 4 walls, 50 %; flat; supports: none"
+P15,joystick_box,printed,120.0 x 70.0 x 34.0,PLA,1,0.43,0.43,printed in-house,,"~17.1 g each; 0.2 mm, 3 walls, 20 %; open side up; supports: none"

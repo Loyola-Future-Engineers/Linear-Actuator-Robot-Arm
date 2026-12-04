@@ -4,10 +4,10 @@
   "actuator_speed_mm_s": 6.67,
   "actuator_force_N": 98.9,
   "actuator_safe_load_N": 98.9,
-  "payload_min_kg": 0.871,
-  "payload_median_kg": 1.41,
-  "payload_at_full_reach_kg": 1.231,
-  "max_reach_mm": 439.0,
+  "payload_min_kg": 0.809,
+  "payload_median_kg": 1.329,
+  "payload_at_full_reach_kg": 1.16,
+  "max_reach_mm": 454.0,
   "shoulder_deg_s_at_10": 5.1,
   "shoulder_deg_s_at_95": 22.93,
   "base": {
@@ -15,23 +15,24 @@
    "steps_per_deg": 14.83,
    "max_speed_deg_s": 30.0,
    "output_torque_Nm": 3.63,
-   "arm_inertia_kgm2": 0.049,
-   "max_accel_deg_s2": 2123.0
+   "arm_inertia_kgm2": 0.0531,
+   "max_accel_deg_s2": 1959.0
   },
   "power_A": {
    "idle (actuators disabled, self-locking)": 0.5,
    "holding a pose (all motors energised)": 1.27,
-   "moving one joint": 1.44,
-   "coordinated move (3 steppers + servos)": 1.99,
-   "worst case (3 steppers + both servos stalled)": 2.43
+   "holding a pose with an object gripped": 1.65,
+   "coordinated move (3 steppers + servos)": 2.11,
+   "worst case (3 steppers + both servos stalled)": 3.32
   },
-  "stability_full_reach_200g": 2.32,
+  "stability_full_reach_200g": 2.69,
   "gripper": {
-   "squeeze_per_finger_N": 2.25,
-   "friction_hold_N": 2.25,
-   "hold_kg": 0.229
+   "servo": "MG996R",
+   "squeeze_per_finger_N": 4.35,
+   "friction_hold_N": 4.35,
+   "hold_kg": 0.443
   },
-  "rated_payload_kg": 0.15
+  "rated_payload_kg": 0.3
  },
  "actuators": [
   {
@@ -157,17 +158,17 @@
    90.0
   ],
   "t2_min": [
-   -37.0,
-   -46.5,
-   -56.0,
-   -66.0,
-   -75.5,
-   -85.5,
-   -96.0,
-   -106.5,
-   -117.5,
-   -130.0,
-   -140.0,
+   -35.5,
+   -44.5,
+   -54.0,
+   -63.0,
+   -72.5,
+   -82.0,
+   -91.5,
+   -101.0,
+   -111.0,
+   -121.0,
+   -131.5,
    -140.0,
    -140.0,
    -140.0,
@@ -176,7 +177,7 @@
    -140.0
   ]
  },
- "allowed_fraction": 0.713,
+ "allowed_fraction": 0.684,
  "mount": {
   "G1": [
    18.0,
@@ -197,6 +198,6 @@
   "shoulder": "LA-80",
   "elbow": "LA-80"
  },
- "printed_arm_g": 573,
+ "printed_arm_g": 588,
  "printed_actuator_g": 88
 }

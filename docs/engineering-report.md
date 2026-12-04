@@ -57,7 +57,10 @@
 * **Turntable:** a 6 in lazy-susan bearing; ±160° soft limits and a lug/post hard stop at about ±172°.
 * **Links:** a twin-plate construction for the upper arm (L1 = 200) and forearm (L2 = 170). Both actuators run in the arm's **mid-plane**: the shoulder actuator below the upper arm, the elbow actuator above it.
 * **Joints:** the shoulder (pivot 118 mm above the plate) and elbow run on **stub pins** in 608 bearings, so the mid-plane stays free. The forearm plates sit *outside* the upper-arm plates, so they never sweep through the actuator pins.
-* **Wrist and gripper:** an MG90S wrist-roll servo inside the forearm end, and a gripper of two geared fingers driven by a second MG90S (L3 = 85 to the fingertips).
+* **Wrist and gripper:**
+  * an MG90S wrist-roll servo inside the forearm end;
+  * a gripper of two geared fingers (14 T, module 1). An MG996R stands upside down on the palm, and its output shaft drives the left finger gear directly; the right finger follows through the mesh, so the jaws close symmetrically;
+  * L3 = 100 mm from the wrist point to the finger-pad centre (v0.2: corrected from 85 mm, which had understated the real CAD length).
 
 ### 3.2 Actuator mounting synthesis
 The mounting points G1, P1, G2 and P2 come from a grid search (`synthesize_shoulder`, `synthesize_elbow` and a joint search):
@@ -74,8 +77,8 @@ Result:
 **Interference strategy:**
 1. *Actuator vs actuator and actuator vs turntable:* both actuators lie in one plane with cross-sections aligned to y. That makes an exact 2-D overlap test of their outlines possible (`actuator_gap`, shapely); 2 mm clearance is required.
 2. *Tool vs base:* the wrist and gripper tip stay above 35 mm, and above 150 mm within 110 mm of the base axis.
-3. Together these give `pose_allowed`. 71 % of the rectangular joint range is usable. The firmware gets a conservative piecewise table (`T2LIM`) that is tested never to accept a rejected pose.
-4. A full 3-D mesh interference check (`tools/validate.py`, manifold3d booleans, 1 mm³ tolerance) covers 9 actuator cases and 43 arm poses (the allowed grid plus base-yaw extremes). **Result: 0 interferences in 52 cases** (numerical).
+3. Together these give `pose_allowed`. 68 % of the rectangular joint range is usable. The firmware gets a conservative piecewise table (`T2LIM`) that is tested never to accept a rejected pose.
+4. A full 3-D mesh interference check (`tools/validate.py`, manifold3d booleans, 1 mm³ tolerance) covers 9 actuator cases and 42 arm poses (the allowed grid plus base-yaw extremes). **Result: 0 interferences in 51 cases** (numerical).
    * Intended contacts are allow-listed narrowly: each pin only with the parts it passes through; actuator internals only within the same actuator, because the screw is modelled as a plain rod inside the nut.
 
 ### 3.3 Payload: actuator force vs what the arm can lift (analytical, `laalib/analysis.py`)
@@ -84,17 +87,17 @@ Result:
 * Required actuator force = joint torque / moment arm, from virtual work: τ = F · dL/dθ.
 
 **Results:**
-* At the *worst-case horizontal* full-reach pose (θ1 = 10°, θ2 = −30°, tip 439 mm from the axis), the shoulder actuator needs only 17 N for the bare arm.
-* **Actuator-limited payload** is 0.87 kg minimum over the allowed workspace (median 1.41 kg; 1.23 kg at full reach). That is the arm's *structural / actuator* capacity.
-* **Rated payload: 150 g.** The gripper is the real limit: one MG90S (0.18 N·m usable, assumed) gives 2.25 N squeeze per finger. Two TPU contacts at μ = 0.5 give about 2.25 N of hold (0.23 kg), and 150 g keeps a margin of 1.5.
-* A stronger gripper servo (for example an MG996R) would raise the rating toward the actuator limit. The tipping check below then becomes the next constraint.
+* At the *worst-case horizontal* full-reach pose (θ1 = 10°, θ2 = −30°, pads 454 mm from the axis), the shoulder actuator needs only about 18 N for the bare arm.
+* **Actuator-limited payload** is 0.81 kg minimum over the allowed workspace (median 1.33 kg; 1.16 kg at full reach). That is the arm's *structural / actuator* capacity.
+* **Rated payload: 300 g** (v0.2; previously 150 g with an MG90S gripper). The MG996R gives 0.40 N·m usable (assumed: about 45 % of its stall torque at 5 V), which is 4.35 N of squeeze per finger at the 46 mm pad radius. Two TPU contacts at μ = 0.5 give about 4.35 N of hold (0.44 kg), a margin of 1.5 over 300 g. The base tipping margin (below) is the other constraint.
+* Above about 0.45 kg the arm would need a clamped base and a stronger gripper; the actuators themselves still have margin.
 
 ![Payload](../charts/arm_extension_vs_payload.png)
 ![Force vs angle](../charts/joint_angle_vs_actuator_force.png)
 
 ### 3.4 Base stability (analytical)
-* The arm points over the nearest flat edge (120 mm), unclamped, with a base mass of 1.45 kg (estimated).
-* **Tipping safety factor at full reach: 2.3 with 200 g**; it stays above 2 with 0.5 kg down to about 380 mm reach. Clamp slots are provided for heavier work.
+* The arm points over the nearest flat edge (120 mm), unclamped, with a base mass of 1.95 kg (estimated). That includes 0.5 kg of steel ballast (M10 washers or shot) in a printed box inside the tray (v0.2).
+* **Tipping safety factor at full reach: 2.1 with the rated 300 g** (2.7 with 200 g). Without the ballast it would be 1.6. Clamp slots are provided for heavier work.
 
 ![Stability](../charts/base_stability_vs_reach.png)
 
@@ -107,8 +110,9 @@ Result:
 |---|---|
 | idle (actuators disabled; screws self-lock) | 0.50 A |
 | holding a pose (all energised) | 1.27 A |
-| coordinated move | 1.99 A |
-| worst case (3 steppers + both servos stalled) | 2.43 A |
+| holding a pose with an object gripped | 1.65 A |
+| coordinated move | 2.11 A |
+| worst case (3 steppers + both servos stalled) | 3.32 A |
 
 A 12 V 5 A supply with a 5 A fuse covers all states. ![Power](../charts/power_consumption.png)
 
@@ -134,7 +138,7 @@ A 12 V 5 A supply with a 5 A fuse covers all states. ![Power](../charts/power_co
 | Missed steps (overload, stall) | joint position wrong | SF 2 on motor torque; homing error reported; re-home. Optional AS5600 encoders as future work |
 | Limit-switch wire break | could over-travel | NC switches in series fail safe (reads tripped); mechanical end of travel inside the actuator |
 | Actuator jams at full force | plate overload | FEA jam case SF 4.4; drivers current-limited |
-| Gripper slip | payload drops | 150 g rating (SF 1.5 on friction); TPU pads |
+| Gripper slip | payload drops | 300 g rating (SF 1.5 on friction); TPU pads |
 | Power loss / E-stop | motion stops | self-locking screws hold the pose; base stays put by belt friction |
 | PLA creep near the motors | loss of preload / alignment | PETG for every loaded or warm part |
 | Workspace-limit bug | gripper hits the base | firmware table tested against the Python model (no false accepts); mechanical clearance verified for allowed poses |
